@@ -7,13 +7,13 @@
 # 2026-10-19). Bumps arrive monthly as a Dependabot PR; never auto-merged.
 # tests/test_dependency_lock.py fails on any unpinned line or an out-of-sync lock.
 
-fastapi==0.149.0
-uvicorn[standard]==0.54.0
-sqlalchemy==2.1.5
-pydantic==2.14.1
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+sqlalchemy==2.1.9
+pydantic==2.14.4
 # sqlcipher3 has no Windows wheels; Windows falls back to stdlib sqlite3.
-sqlcipher3==0.6.2 ; sys_platform != "win32"   # last version run locally with SQLCipher 4.12
-python-multipart==0.0.32
+sqlcipher3==0.6.5 ; sys_platform != "win32"   # last version run locally with SQLCipher 4.12
+python-multipart==0.0.34
 # openpyxl is used by compliance_engine.excel_export for the
 # "הפיקי אקסל" workbook export. Lazy-imported (function-body), so
 # PyInstaller also needs collect_submodules("openpyxl") in backend.spec.
@@ -29,7 +29,7 @@ shapely==2.2.0
 # pdfplumber — top-level import in compliance_engine/format_rules_checker.py.
 # NOT being here means PyInstaller can't collect it → No module named 'pdfplumber'
 # in the frozen bundle. pdfminer.six is pulled in transitively by pdfplumber.
-pdfplumber==0.11.10
+pdfplumber==0.11.11
 # google-generativeai — lazy-imported (try/except) in submission_data_extractor,
 # meeting_extract, email_extract, referent_extract, vision_verify. Not in CI before
 # this means collect_submodules("google.generativeai") in backend.spec was a no-op
